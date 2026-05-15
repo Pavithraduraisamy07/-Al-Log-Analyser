@@ -1,0 +1,4 @@
+ERROR: Database connection failed
+WARNING: High memory usage
+INFO: Server started
+ERROR: Disk space full

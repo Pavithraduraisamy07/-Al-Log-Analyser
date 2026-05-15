@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Log Analyzer</title>
+</head>
+
+<body>
+
+<h2>🧠 AI Log Analyzer</h2>
+
+<input type="text" id="logInput" placeholder="Enter log..." style="width:300px;">
+<button onclick="analyzeLog()">Analyze</button>
+
+<h3>Result:</h3>
+<pre id="output"></pre>
+
+<script>
+async function analyzeLog() {
+
+    let log = document.getElementById("logInput").value;
+
+    let response = await fetch(
+        "http://127.0.0.1:8000/analyze?log=" + encodeURIComponent(log)
+    );
+
+    let data = await response.json();
+
+    document.getElementById("output").innerText =
+        JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
